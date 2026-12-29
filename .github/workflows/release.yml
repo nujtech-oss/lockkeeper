@@ -1,11 +1,11 @@
 # Releases Lockkeeper when a v* tag is pushed:
 #   1. verify  - typecheck, tests on Linux and Windows, tag must match package.json (CI covers macOS;
 #                its runners are scarce and must not hold a release)
-#   2. vsix    - VS Code Marketplace (trusted publishing, no token) and Open VSX (OVSX_PAT)
+#   2. vsix    - VS Code Marketplace and Open VSX (trusted publishing, no token)
 #   3. npm     - the `lockkeeper` command line on npm (trusted publishing, no token, with provenance)
 #   4. release - GitHub release with the .vsix attached and notes from CHANGELOG.md
-# One-time setup: Marketplace and npm trusted publishers (this workflow, environment `release`) and the
-# OVSX_PAT secret. npm accepts a trusted publisher only for a package that exists, so the first version
+# One-time setup: Marketplace, Open VSX and npm trusted publishers (this workflow, environment
+# `release`). npm accepts a trusted publisher only for a package that exists, so the first version
 # is published by hand; the npm job then finds it and does nothing. Every job can be run again safely.
 name: Release
 on:
@@ -25,8 +25,8 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - run: git config --global user.email ci@example.com && git config --global user.name CI
       - run: npm ci
@@ -47,8 +47,8 @@ jobs:
       contents: read
       id-token: write   # Marketplace trusted publishing (OIDC)
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - name: Package
@@ -62,11 +62,9 @@ jobs:
           ! grep -E "^(src|test|docs|\.github)/|CLAUDE\.md|\.map$" files.txt
       - name: Publish to VS Code Marketplace (trusted publishing, no token)
         run: npx vsce publish --oidc --packagePath lockkeeper.vsix --skip-duplicate
-      - name: Publish to Open VSX
-        run: npx --yes ovsx publish lockkeeper.vsix -p "$OVSX_PAT" --skip-duplicate
-        env:
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
-      - uses: actions/upload-artifact@v4
+      - name: Publish to Open VSX (trusted publishing, no token)
+        run: npx --yes ovsx@1 publish lockkeeper.vsix --trusted-publishing --skip-duplicate
+      - uses: actions/upload-artifact@v7
         with: { name: vsix, path: lockkeeper.vsix }
 
   npm:
@@ -77,8 +75,8 @@ jobs:
       contents: read
       id-token: write   # npm trusted publishing (OIDC) and provenance
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 24, registry-url: "https://registry.npmjs.org" }
       - run: npm install -g npm@^11.5.1
       - run: npm ci
@@ -98,8 +96,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with: { name: vsix }
       - name: Release notes from CHANGELOG.md
         run: |
