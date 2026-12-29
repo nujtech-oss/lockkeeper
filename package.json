@@ -1,8 +1,8 @@
 {
   "name": "lockkeeper",
-  "displayName": "Nujtech Lockkeeper",
+  "displayName": "Lockkeeper",
   "description": "One list of MCP servers for Claude Code, Claude Desktop, Cursor, VS Code, Codex and Windsurf, with API keys kept in your OS keychain instead of config files. Free from Nujtech.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "nujtech",
   "author": {
     "name": "Nujtech"

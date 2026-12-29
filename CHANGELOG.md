@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- The extension is now called Lockkeeper in the stores, without "Nujtech" in front. The extension ID is the same, so nothing changes for people who have it.
+
 ## 0.1.0
 
 First public release.
