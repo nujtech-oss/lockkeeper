@@ -13,8 +13,8 @@ jobs:
         node: [20, 22]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: "${{ matrix.node }}", cache: npm }
       - run: git config --global user.email ci@example.com && git config --global user.name CI
       - run: npm ci
@@ -25,6 +25,6 @@ jobs:
         run: |
           npm run package -- -o lockkeeper.vsix
           npm pack --dry-run
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: matrix.os == 'ubuntu-latest' && matrix.node == 22
         with: { name: vsix, path: lockkeeper.vsix }
