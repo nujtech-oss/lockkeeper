@@ -19,6 +19,8 @@
   <a href="https://github.com/nujtech-oss/lockkeeper/blob/main/CONTRIBUTING.md">Contribute</a>
 </p>
 
+<p align="center"><a href="https://www.youtube.com/shorts/tjiiMTRtECw"><img src="https://raw.githubusercontent.com/nujtech-oss/lockkeeper/main/images/reel-cover.jpg" alt="Play the Lockkeeper reel, about 30 seconds" width="220"></a></p>
+
 Lockkeeper works with Claude Code, Claude Desktop, Cursor, VS Code, Codex and Windsurf. Free and open source.
 
 ## Why
