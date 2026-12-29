@@ -1,0 +1,24 @@
+# Lockkeeper source list: your MCP servers, in one place.
+# Secrets are never stored here. ${secret:name} is read from your OS keychain when a server starts.
+# Run `lockkeeper sync` after editing to update every tool.
+version: 1
+servers:
+  github:
+    command: npx
+    args: [-y, "@modelcontextprotocol/server-github@2025.4.8"]
+    env:
+      GITHUB_PERSONAL_ACCESS_TOKEN: ${secret:github/token}
+
+  postgres-readonly:
+    command: npx
+    args: [-y, "@modelcontextprotocol/server-postgres@0.6.2", "postgresql://reader:${secret:pg/reader-password}@db.internal/app"]
+    targets: [claude-code, cursor]
+
+  linear:
+    url: https://mcp.linear.app/mcp
+    headers:
+      Authorization: Bearer ${secret:linear/key}
+
+  docs:
+    url: https://docs.example.com/mcp     # no key: written as-is
+    enabled: false                        # kept here, removed from every tool

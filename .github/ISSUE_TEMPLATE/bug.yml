@@ -1,0 +1,24 @@
+name: Bug
+description: Something in scan, import, sync or a server's start does not work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes: { value: "Please remove every key before you post." }
+  - type: dropdown
+    id: tool
+    attributes: { label: AI tool, options: ["Claude Code", "Claude Desktop", "Cursor", "VS Code", "Codex", "Windsurf", "Not tool specific"] }
+    validations: { required: true }
+  - type: input
+    id: system
+    attributes: { label: OS and Lockkeeper version, placeholder: "e.g. macOS 26, Lockkeeper 0.1.0" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What happened and what you expected }
+    validations: { required: true }
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `lockkeeper doctor`
+      description: It shows key names and file paths, not keys. Check before posting.
+      render: text

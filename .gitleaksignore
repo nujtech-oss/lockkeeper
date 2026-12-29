@@ -1,0 +1,11 @@
+# gitleaks findings reviewed and accepted, by fingerprint (file:rule:line, in any commit).
+# Each exempts that one finding and nothing else.
+#
+# Test fixtures: made-up values that prove Lockkeeper finds keys. None is a real key.
+# Reviewed 2026-12-29.
+test/scan.test.ts:generic-api-key:15
+test/secrets.test.ts:aws-access-token:31
+test/secrets.test.ts:generic-api-key:34
+test/secrets.test.ts:generic-api-key:35
+test/secrets.test.ts:generic-api-key:98
+test/secrets.test.ts:generic-api-key:110

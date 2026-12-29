@@ -1,0 +1,8 @@
+# The npm package is the `lockkeeper` command line only: out/cli.js plus the docs npm always adds.
+# The VS Code extension ships as a .vsix (see .vscodeignore).
+*
+!out/
+out/*
+!out/cli.js
+!NOTICE
+!CHANGELOG.md

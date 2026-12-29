@@ -1,0 +1,189 @@
+{
+  "name": "lockkeeper",
+  "displayName": "Nujtech Lockkeeper",
+  "description": "One list of MCP servers for Claude Code, Claude Desktop, Cursor, VS Code, Codex and Windsurf, with API keys kept in your OS keychain instead of config files. Free from Nujtech.",
+  "version": "0.1.0",
+  "publisher": "nujtech",
+  "author": {
+    "name": "Nujtech"
+  },
+  "license": "Apache-2.0",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1f2a3a",
+    "theme": "dark"
+  },
+  "pricing": "Free",
+  "engines": {
+    "vscode": "^1.95.0",
+    "node": ">=20"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "mcp",
+    "model context protocol",
+    "secrets",
+    "keychain",
+    "claude code",
+    "claude desktop",
+    "cursor",
+    "codex",
+    "copilot",
+    "windsurf"
+  ],
+  "qna": "https://github.com/nujtech-oss/lockkeeper/discussions",
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onView:lockkeeper.servers"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "lockkeeper",
+          "title": "Lockkeeper",
+          "icon": "images/lock.svg"
+        }
+      ]
+    },
+    "views": {
+      "lockkeeper": [
+        {
+          "id": "lockkeeper.servers",
+          "name": "MCP servers"
+        },
+        {
+          "id": "lockkeeper.findings",
+          "name": "Findings"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "lockkeeper.servers",
+        "contents": "One list of MCP servers for all your AI tools, with the keys in your system keychain.\n[Import from my tools](command:lockkeeper.import)\nThis copies the servers you already have. Nothing in your tools changes until you sync.\n[Write the list by hand](command:lockkeeper.openSource)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "lockkeeper.refresh",
+        "title": "Refresh",
+        "category": "Lockkeeper",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "lockkeeper.import",
+        "title": "Import servers and lock away secrets",
+        "category": "Lockkeeper",
+        "icon": "$(lock)"
+      },
+      {
+        "command": "lockkeeper.sync",
+        "title": "Sync to every tool",
+        "category": "Lockkeeper",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "lockkeeper.openSource",
+        "title": "Open mcp.yaml",
+        "category": "Lockkeeper",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "lockkeeper.syncProject",
+        "title": "Sync this project's shared MCP files",
+        "category": "Lockkeeper",
+        "icon": "$(repo-sync)"
+      },
+      {
+        "command": "lockkeeper.setSecret",
+        "title": "Set a secret",
+        "category": "Lockkeeper",
+        "icon": "$(key)"
+      },
+      {
+        "command": "lockkeeper.clean",
+        "title": "Delete backups of old configs",
+        "category": "Lockkeeper",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "lockkeeper.refresh",
+          "when": "view == lockkeeper.servers",
+          "group": "navigation@1"
+        },
+        {
+          "command": "lockkeeper.import",
+          "when": "view == lockkeeper.servers",
+          "group": "navigation@2"
+        },
+        {
+          "command": "lockkeeper.sync",
+          "when": "view == lockkeeper.servers",
+          "group": "navigation@3"
+        },
+        {
+          "command": "lockkeeper.openSource",
+          "when": "view == lockkeeper.servers",
+          "group": "navigation@4"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Lockkeeper",
+      "properties": {
+        "lockkeeper.nodePath": {
+          "type": "string",
+          "default": "",
+          "description": "Node 20+ used to launch MCP servers through Lockkeeper. Empty means the first `node` on PATH."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "vitest run",
+    "package": "node tools/store-readme.mjs && vsce package --no-dependencies --readme-path .store/README.md",
+    "vscode:prepublish": "npm run build -- --minify"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1",
+    "smol-toml": "^1.4.0",
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/vscode": "~1.95.0",
+    "@vscode/vsce": "^3.6.0",
+    "esbuild": "^0.25.12",
+    "typescript": "~5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "bin": {
+    "lockkeeper": "./out/cli.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nujtech-oss/lockkeeper.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nujtech-oss/lockkeeper/issues"
+  },
+  "homepage": "https://github.com/nujtech-oss/lockkeeper#readme",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": false
+  },
+  "extensionKind": [
+    "ui"
+  ]
+}
