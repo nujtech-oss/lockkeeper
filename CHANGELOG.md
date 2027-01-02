@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- The store page now has a 30-second video of the tool. Nothing changes in how it works.
+- Built with updated tools (TypeScript 7, esbuild 0.28).
+
 ## 0.1.1
 
 - The extension is now called Lockkeeper in the stores, without "Nujtech" in front. The extension ID is the same, so nothing changes for people who have it.
